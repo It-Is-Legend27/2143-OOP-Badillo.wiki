@@ -7,12 +7,12 @@
 ## Definitions
 
 #### Class
-> This is your definition of what a class is. Using images is A-ok. For example: 
+> A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class.
 >
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
 #### Abstraction
-> The concept of focusing on concrete details
+> Abstraction is the concept of only providing the most prominent, defining data or attributes, but not revealing the implementation or the information not necessary to the users.
 >
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
