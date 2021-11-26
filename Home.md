@@ -32,24 +32,46 @@
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
 #### Composition
-> Define
+> Composition is the idea of
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="" width=250>
 
 #### Constructor
 > Define
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="" width=250>
 
 #### Encapsulation
 > Define
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://th.bing.com/th/id/R.ba559939a724575adb431d8b2966324a?rik=ONBkhJVuU7M90A&riu=http%3a%2f%2fcontribute.geeksforgeeks.org%2fwp-content%2fuploads%2fEncapsulation-in-C-1.jpg&ehk=TNPIAlkNrbOwVVca8PIJO2LmPxVKQwXxrDhysRQ2Gwg%3d&risl=&pid=ImgRaw&r=0" width=250>
 
 #### Friends
 > Define
->
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+```c++
+class Person
+{
+private:
+    int ssn;
+    string address;
+public:
+    string name; 
+    Person(string name, int ssn, string address);
+    ~Person();
+    friend class FaceBook; // FaceBook class can access Person class's private members.
+};
+
+class FaceBook
+{
+public:
+    vector<Person> users;
+    IRS();
+    ~IRS();
+    int getSSN(Person &user);
+    string getAddress(Person &user);
+}
+```
+><img src="" width=250>
 
 #### Inheritance
 > Define
