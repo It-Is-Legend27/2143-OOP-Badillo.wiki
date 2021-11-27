@@ -48,9 +48,10 @@
 
 #### Friends
 > The C++ keyword, <code>friend</code>, is used in a class/structure definition to give "member-level access" to a class, structure, or function that is not a member of the aforementioned class or structure.
-> <br> </br> 
+>
+> <img src="https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png" width=250>
+> 
 > Text Source: https://docs.microsoft.com/en-us/cpp/cpp/friend-cpp?view=msvc-170
-><img src="https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png" width=250>
 > Image Source: https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png
 ```c++
 class Person
