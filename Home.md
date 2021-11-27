@@ -43,6 +43,10 @@ public:
 > 
 > Image source: https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
 ```c++
+#include <iostream>
+#include <string>
+using namespace std;
+
 class Car
 {
 private:
