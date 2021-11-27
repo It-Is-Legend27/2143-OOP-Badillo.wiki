@@ -47,31 +47,35 @@
 ><img src="https://th.bing.com/th/id/R.ba559939a724575adb431d8b2966324a?rik=ONBkhJVuU7M90A&riu=http%3a%2f%2fcontribute.geeksforgeeks.org%2fwp-content%2fuploads%2fEncapsulation-in-C-1.jpg&ehk=TNPIAlkNrbOwVVca8PIJO2LmPxVKQwXxrDhysRQ2Gwg%3d&risl=&pid=ImgRaw&r=0" width=250>
 
 #### Friends
-> Define
+> The C++ keyword, <code>friend</code>, is used in a class/structure definition to give "member-level access" to a class, structure, or function that is not a member of the aforementioned class or structure.
+> <br> </br> 
+> Source: https://docs.microsoft.com/en-us/cpp/cpp/friend-cpp?view=msvc-170
+><img src="https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png" width=250>
 ```c++
 class Person
 {
 private:
     int ssn;
+protected:
     string address;
 public:
     string name; 
     Person(string name, int ssn, string address);
     ~Person();
-    friend class FaceBook; // FaceBook class can access Person class's private members.
+    friend class FaceBook; // Introduces Facebook Class but doesn't define it.
+                           // FaceBook class has access to Person class's private/protected members.
 };
 
 class FaceBook
 {
 public:
     vector<Person> users;
-    IRS();
-    ~IRS();
+    FaceBook();
+    ~FaceBook();
     int getSSN(Person &user);
     string getAddress(Person &user);
-}
+};
 ```
-><img src="" width=250>
 
 #### Inheritance
 > Define
