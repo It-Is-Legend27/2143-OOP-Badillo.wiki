@@ -21,6 +21,7 @@ class Lamp
 private:
 /* code */
 public:
+/* other methods */
     void on() {/* code */}
     void off() {/* code */}
 };
@@ -30,12 +31,42 @@ public:
 ```
 
 #### Attributes / Properties
-> Attributes, in C++ 11 and onward, are meant to "annotate C++ constructs" (E.g. classes, structs, functions, variables, etc.) with more constraints or information. The compiler uses the additional information or contstraints to send out helpful messages, such as warning messages to ensure the constructs are being used correctly. In Object-Oriented Programming, the terms "attributes" and "properties" refer to the data
+> Attributes, in C++ 11 and onward, are meant to "annotate C++ constructs" (E.g. classes, structs, functions, variables, etc.) with more constraints or information. The compiler uses the additional information or contstraints to send out helpful messages, such as warning messages to ensure the constructs are being used correctly. In Object-Oriented Programming, the terms "attributes" and "properties" refer to the data pertaining to a class or structure (I.e data members, class variables, instance variables) that are operated on by methods (functions) in said class or structure.
 >
 ><img src="https://study.com/cimages/multimages/16/9679ceaf-0c2a-4209-8ed5-4b107ab1c634_class.png" width=250>
 
-> Text source: https://docs.microsoft.com/en-us/cpp/cpp/attributes?view=msvc-170
+> Sources:
+>  
+> https://docs.microsoft.com/en-us/cpp/cpp/attributes?view=msvc-170
 > 
+> https://www.tutorialspoint.com/What-is-object-oriented-programming-OOP
+> 
+> https://study.com/cimages/multimages/16/9679ceaf-0c2a-4209-8ed5-4b107ab1c634_class.png
+```c++
+class Car
+{
+protected:
+    /* Attributes / Properties of Car class */
+    string vin;
+    string make;
+    string model;
+    int year;
+public:
+    /* Methods of Car Class */
+    Car();
+    ~Car();
+    void setVIN(string vin);
+    void setMake(string make);
+    void setModel(string model);
+    void setYear(int year);
+    string getVIN();
+    string getMake();
+    string getModel();
+    int getYear();
+    
+};
+```
+
 #### Class
 > A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class.
 >
