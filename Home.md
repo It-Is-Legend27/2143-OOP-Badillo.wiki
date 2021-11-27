@@ -6,15 +6,14 @@
 
 ## Definitions
 
-#### Class
-> A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class.
->
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
-
 #### Abstraction
-> Abstraction is the concept of only providing the most prominent, defining data or attributes, but not revealing the implementation or the information not necessary to the users.
+> Abstraction is the concept of only providing the most prominent, defining data or attributes to users, but not revealing the implementation or the information not necessary to the users. A good way to think of it is that the average person knows that a light switch, when flipped to the ON position, will provide power to a lamp, light bulb, etc. but would not know exactly how the whole circuit is wired. To use properly wired lamp, all a user needs is to have access to the light switch, and how to flip it.
 >
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639" width=250>
+>
+> Text source: https://www.geeksforgeeks.org/abstraction-in-c/#:~:text=Abstraction%20in%20C%2B%2B.%20Data%20abstraction%20is%20one%20of,displaying%20only%20essential%20information%20and%20hiding%20the%20details.
+> 
+> Image source: https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639
 
 #### Attributes / Properties
 > Define
@@ -22,9 +21,13 @@
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
 #### Class
-> Define
+> A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class.
 >
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+>
+> Text source: https://docs.microsoft.com/en-us/cpp/cpp/classes-and-structs-cpp?view=msvc-170
+> 
+> Image source: https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
 
 #### Class Variable
 > Define
@@ -42,9 +45,13 @@
 ><img src="" width=250>
 
 #### Encapsulation
-> Define
+> Encapsulation is the wrapping of the functions that operate on a set of data with the aforementioned data in a single component (such as a class or structure). Encapsulation is meant to conceal implementation and hide an objects data by limiting access to it to member's of it's class or structure. In other words, often an objects data will not be directly mutable or accessable, but it can be modified or returned via methods in it's class or structure.
 > 
-><img src="https://th.bing.com/th/id/R.ba559939a724575adb431d8b2966324a?rik=ONBkhJVuU7M90A&riu=http%3a%2f%2fcontribute.geeksforgeeks.org%2fwp-content%2fuploads%2fEncapsulation-in-C-1.jpg&ehk=TNPIAlkNrbOwVVca8PIJO2LmPxVKQwXxrDhysRQ2Gwg%3d&risl=&pid=ImgRaw&r=0" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg" width=250>
+>
+> Text source: https://www.geeksforgeeks.org/encapsulation-in-c/
+>
+> Image source: https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg
 
 #### Friends
 > The C++ keyword, <code>friend</code>, is used in a class/structure definition to give "member-level access" to a class, structure, or function that is not a member of the aforementioned class or structure.
