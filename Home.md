@@ -237,9 +237,15 @@ int main()
 ```
 
 #### Member Variable
-> A member variable is a variable within a class thati
+> A member variable is a variable declared within a class. It can either be an instance variable or class variable. See [Instance Variable](#instance-variable) and [Class Variable](#class-variable) for more information.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png" width=250>
+
+> Sources:
+> 
+> https://www.geeksforgeeks.org/encapsulation-in-c/https://www.geeksforgeeks.org/encapsulation-in-c/
+> 
+> https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png
 
 #### Method
 > Define
