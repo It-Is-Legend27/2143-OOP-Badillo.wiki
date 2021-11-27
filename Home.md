@@ -15,6 +15,20 @@
 > 
 > Image source: https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639
 
+```c++
+class Lamp
+{
+private:
+/* code */
+public:
+    void on() {/* code */}
+    void off() {/* code */}
+};
+
+/* When a user calls Lamp::on or Lamp::off on an object of type Lamp, the user does not need to know how it is coded,
+   the user simply needs to know what it does overall. */
+```
+
 #### Attributes / Properties
 > Define
 >
@@ -28,6 +42,32 @@
 > Text source: https://docs.microsoft.com/en-us/cpp/cpp/classes-and-structs-cpp?view=msvc-170
 > 
 > Image source: https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
+```c++
+class Car
+{
+private:
+    string vin;
+    string make;
+    string model;
+public:
+    Car(string vin, string model, string make);
+    string getVIN();
+    string getMake();
+    string getModel();
+    void setVIN(string vin);
+    void setMake(string make);
+    void setModel(string model);
+};
+
+int main()
+{
+    Car sportsCar("4DoorsMoreChores", "Challenger", "Dodge");
+    sportsCar.setVIN("4DoorsMoreScores");  // Modifies sportsCar.vin
+    cout << sportsCar.getVIN();            // Output: 4DoorsMoreScores
+    Car momCar("37DSAGD237", "Mustang", "Ford");
+    string momCarBrand = momCar.getMake(); // Sets momCarBrand to momCar.make, "Ford"
+}
+```
 
 #### Class Variable
 > Define
