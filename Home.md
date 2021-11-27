@@ -11,9 +11,11 @@
 >
 ><img src="https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639" width=250>
 >
-> Text source: https://www.geeksforgeeks.org/abstraction-in-c/#:~:text=Abstraction%20in%20C%2B%2B.%20Data%20abstraction%20is%20one%20of,displaying%20only%20essential%20information%20and%20hiding%20the%20details.
+> Sources: 
 > 
-> Image source: https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639
+> https://www.geeksforgeeks.org/abstraction-in-c/#:~:text=Abstraction%20in%20C%2B%2B.%20Data%20abstraction%20is%20one%20of,displaying%20only%20essential%20information%20and%20hiding%20the%20details.
+> 
+> https://image.slidesharecdn.com/tiny-house-design-and-construction-guide-sample-150404185316-conversion-gate01/95/tiny-housedesignandconstructionguidesample-12-638.jpg?cb=1428173639
 
 ```c++
 class Lamp
@@ -107,9 +109,30 @@ int main()
 ```
 
 #### Class Variable
-> Define
+> A class variable is a static variable declared within a class. Class variables are shared among all instances of a class (object). It cannot be accessed by object name, rather it is accessed by class name followed by scope resolution operator and variable name. Class variables are contructed when the program executes and destructed when the program finishes executing.
 >
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png" width=250>
+>
+> Sources:
+> https://www.geeksforgeeks.org/variables-in-c/
+> 
+> https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png
+```c++
+class Person
+{
+private:
+    int ssn; // Instance variable
+    static string species; // Class variable
+public:
+    static string name;    // Class variable
+    /*other methods */
+
+    static string getSpecies() {return species;}
+};
+
+string Person::species = "Homo-sapien"; // All instances will share species with value of "Homo-Sapien".
+string Person::name = "Kyle";           // All instances will share name with value of "Kyle".
+```
 
 #### Composition
 > Composition is the idea of
@@ -126,18 +149,22 @@ int main()
 > 
 ><img src="https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg" width=250>
 >
-> Text source: https://www.geeksforgeeks.org/encapsulation-in-c/
+> Sources: 
+> 
+> https://www.geeksforgeeks.org/encapsulation-in-c/
 >
-> Image source: https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg
+> https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg
 
 #### Friends
 > The C++ keyword, <code>friend</code>, is used in a class/structure definition to give "member-level access" to a class, structure, or function that is not a member of the aforementioned class or structure.
 >
 > <img src="https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png" width=250>
 > 
-> Text Source: https://docs.microsoft.com/en-us/cpp/cpp/friend-cpp?view=msvc-170
+> Sources: 
 > 
-> Image Source: https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png
+> https://docs.microsoft.com/en-us/cpp/cpp/friend-cpp?view=msvc-170
+> 
+> https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png
 ```c++
 class Person
 {
@@ -159,8 +186,8 @@ public:
     vector<Person> users;
     FaceBook();
     ~FaceBook();
-    int getSSN(Person &user);
-    string getAddress(Person &user);
+    int getSSN(Person &user);        // Returns ssn attribute of Person object.
+    string getAddress(Person &user); // Returns address attribute of Person object.
 };
 ```
 
@@ -170,9 +197,44 @@ public:
 > <img src="">
 
 #### Instance Variable
-> Define
+> An instance variable is non-static variable declared within a class. Each object instantianted from the class has it's own copy of the variable, meaning altering the variable in once instance does not modify it in the rest. An instance variable of an object is created when the object is instantiated, and it is destroyed when the object goes out of scope. Instance variables are accessed by the name of the object followed by the dot operator and name of the variable, whereas class variables are accessed by class name followed by the scope resolution operator and name of the variable.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png" width=250>
+>
+> Source:
+> 
+> https://www.geeksforgeeks.org/variables-in-c/
+> 
+> https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png
+```c++
+#include <iostream>
+#include <string>
+using namespace std;
+
+class TikTokUser
+{
+private:
+    string user_name; // Instance variable
+
+    /* other variables */
+public:
+    string name;     // Instance variable
+
+    /* other methods */
+
+    /* Alters user_name for a specific object */
+    void setUsername(string userName): user_name(userName){}
+    string getUsername(){ return user_name; }
+};
+
+int main()
+{
+    TikTokUser u364698;
+    u364698.name = "Wridden HyleKouse"; // Value of u364698.name is now "Wridden HyleKouse"
+    u364698.setUsername("4DoorsMoreScores"); // Value of u364698.user_name is "4DoorsMoreScores"
+    cout << u364698.getUsername(); // Output: 4DoorsMoreScores
+}
+```
 
 #### Member Variable
 > Define
