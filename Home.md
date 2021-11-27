@@ -52,6 +52,7 @@
 > <img src="https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png" width=250>
 > 
 > Text Source: https://docs.microsoft.com/en-us/cpp/cpp/friend-cpp?view=msvc-170
+> 
 > Image Source: https://blog.kakaocdn.net/dn/c0aUps/btqFpLcrseg/FQ5a4qgvYC7daRedgkqEO0/img.png
 ```c++
 class Person
