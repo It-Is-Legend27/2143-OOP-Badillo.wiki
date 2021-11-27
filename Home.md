@@ -237,7 +237,7 @@ int main()
 ```
 
 #### Member Variable
-> A member variable is a variable w
+> A member variable is a variable within a class thati
 > 
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
