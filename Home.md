@@ -70,13 +70,15 @@ public:
 ```
 
 #### Class
-> A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class.
+> A class is a data type that encapsulates data and the functions *(methods)* that manipulate them, together. Classes have access levels *(e.g: private, protected, public)* that can limit what can be accessed and manipulated outside of the class. Classes do not allocate memory by just being defined. However, an instance of a class, or object, does allocate memory.
 >
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 >
-> Text source: https://docs.microsoft.com/en-us/cpp/cpp/classes-and-structs-cpp?view=msvc-170
+> Sources:
+>  
+> https://docs.microsoft.com/en-us/cpp/cpp/classes-and-structs-cpp?view=msvc-170
 > 
-> Image source: https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
+> https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
 ```c++
 #include <iostream>
 #include <string>
@@ -241,16 +243,48 @@ public:
 ```
 
 #### Inheritance
-> Define
+> Inheritance is the concept of deriving members from one class or structure and applying them to another class or structure. A derived class inherits members from another class, and the class that is being inherited from is called the base class. Inheritance can also be done in different modes. See [Public/Private/Protected](#public--private--protected). A very simple example would that there is a Vehicle class, and taking into account different types of vehicles operate differently to some extent, there would be a derived class for each one, such as a Bus class, Car class, and Truck class. Each derived class could have more members on top of what was inherited, or the derived classes could have different implementations for existing methods  in the base class.
+> 
+> <img src="https://media.geeksforgeeks.org/wp-content/uploads/inheritance2.png" width=350>
 >
-> <img src="">
+> Sources: 
+> 
+> https://www.geeksforgeeks.org/inheritance-in-c/#:~:text=Inheritance%20in%20C%2B%2B%201%20Single%20Inheritance%3A%20In%20single,from%20another%20derived%20class.%20...%20More%20items...%20
+> 
+> https://media.geeksforgeeks.org/wp-content/uploads/inheritance2.png
+```c++
+class Vehicle
+{
+protected:
+    string vin;
+    int fuel;
+    int capacity;
+public:
+    /* Constructors and destructors here */
+
+    virtual void applyBrakes() = 0; // Pure virtual function
+};
+
+class Bus: public Vehicle
+{
+private:
+    int wheelAmount;
+public:
+    /* Constructors and destructors */
+
+    void applyBrakes override() // Overides pure virtual function
+    {
+        /* code */
+    }
+};
+```
 
 #### Instance Variable
 > An instance variable is non-static variable declared within a class. Each object instantianted from the class has it's own copy of the variable, meaning altering the variable in once instance does not modify it in the rest. An instance variable of an object is created when the object is instantiated, and it is destroyed when the object goes out of scope. Instance variables are accessed by the name of the object followed by the dot operator and name of the variable, whereas class variables are accessed by class name followed by the scope resolution operator and name of the variable.
 > 
 ><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png" width=250>
 >
-> Source:
+> Sources:
 > 
 > https://www.geeksforgeeks.org/variables-in-c/
 > 
@@ -272,7 +306,7 @@ public:
     /* other methods */
 
     /* Alters user_name for a specific object */
-    void setUsername(string userName): user_name(userName){}
+    void setUsername(string userName) { user_name = userName; }
     string getUsername(){ return user_name; }
 };
 
@@ -322,29 +356,77 @@ public:
 class Student
 {
 private:
-    string name;
+    string name{""};
 public:
-    Food();
-    Food(string name, string type): name(name), type(type) {}
+    /* All of these below are methods */
+    Student() {}
+    Student(string name): name(name){}
     void setName(string name) { this->name = name; }
-    string getName() {return name;}
+    string getName() { return name; }
 }
 ```
 
 #### Multiple Inheritance
-> Define
+> Multiple Inheritance is where a derived class inherits from two or more base classes. See [Inheritance](#inheritance) for information on simple inheritance.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/uploads/multiple-inheritance.png" width=350>
+>
+> Sources:
+> 
+> https://www.geeksforgeeks.org/inheritance-in-c/#:~:text=Inheritance%20in%20C%2B%2B%201%20Single%20Inheritance%3A%20In%20single,from%20another%20derived%20class.%20...%20More%20items...%20
+> 
+> https://media.geeksforgeeks.org/wp-content/uploads/multiple-inheritance.png
+```c++
+class A
+{
+    /* code */
+};
+
+class B
+{
+    /* code */
+};
+
+class C: public A, public B // Class inherits from both class A and class B
+{
+    /* code */
+};
+```
 
 #### Object
-> Define
-> 
+> An object is an instantiation of a class or structure. See [Class](#class) for more information on classes. Objects allocate memory when declared, while a class is just a "template" for creating objects. A way of thinking about it is that the class simply defines what the object will be like, but the object itself has state and is mutable during runtime while a class is not.
+>
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+>
+> Sources:
+> 
+> https://www.geeksforgeeks.org/c-classes-and-objects/
+> 
+> https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png
+```c++
+class TikTokUser // Class definition + implementation
+{
+private:
+    string user_name{""};
+public:
+    TikTokUser(){}
+    TikTokUser(int userName): user_name(userName) {}
+    void setUser(int userName) { user_name = userName; }
+    string getUser() { return user_name; }
+};
+
+int main()
+{
+    TikTokUser kyle("4DoorsMoreScores");             // Object
+    TikTokUser legend27("NotLegend_27");             // Object
+    TikTokUser msu_spanishClub("msu.spanish.club");  // Object
+}
+```
 
 #### Overloading
 > Define
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="http://www.trytoprogram.com/images/cpp-function-overloading.jpg" width=250>
 
 #### Polymorphism
 > Define
