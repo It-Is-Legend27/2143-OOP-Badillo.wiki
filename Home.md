@@ -565,11 +565,101 @@ int main()
 ```
 
 #### Static
-> Define
+> In C++, the <code>static</code> keyword is used to declare or define variables within functions, member variables, and methods that are only intialized once (if a variable) and exist until the execution of the program ends. Static variables within a function are only intialized once but can continue to exist and be modified until the program terminates. A static member variable, or class variable is shared across all instances of a class. See [class variable](#class-variable) for more details. Static member functions, or static methods, can be called even if there is not an instance of the class. The method is called using the name of the class followed by the scope resolution operator and the name of the method.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://www.ebhor.com/wp-content/uploads/2020/05/static-variable-min.jpg?x66413" width=350>
+>
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/static-members-cpp?view=msvc-170
+> 
+> https://www.geeksforgeeks.org/static-keyword-cpp/
+> 
+> https://www.ebhor.com/wp-content/uploads/2020/05/static-variable-min.jpg?x66413
+```c++
+#include <iostream>
+using namespace std;
+
+void counter()
+{
+    static int count = 0;
+    cout << count << ' ';
+    count++;
+}
+
+class MathStuff
+{
+public:
+    static coolNumber;
+    static void meaningOfLife()
+    {
+        cout << "4DoorsMoreChores";
+    }
+};
+
+int MathStuff::coolNumber{42};
+
+int main()
+{
+   MathStuff::meaningOfLife() << '\n';    // Output: "4DoorsMoreChores"
+   cout << MathStuff::coolNumber << '\n'; // Output: 42
+
+   for(int i = 0; i < 5; i++)
+   counter();                             // Output: 0 1 2 3 4
+}
+```
 
 #### Virtual
+> The <code>virtual</code> keyword is used to "declare virtual function or virtual base class". A virtual function can be a method shared between a derived class and a base class. A virtual function may be "a friend function from another class", as well.
+> A virtual base class is used to prevent inheritance issues such as the "diamond problem". A virtual base class to prevent the same base class to be inherited from multiple times, so instead virtual inheritance is used.
 > 
+><img src="https://cdncontribute.geeksforgeeks.org/wp-content/uploads/VirtualFunctionInC.png" width=250>
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+> <img src="https://media.geeksforgeeks.org/wp-content/uploads/20190312133527/Need-of-Containership-in-C.jpg" width=250>
+> 
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/virtual-cpp?view=msvc-170
+> 
+> https://www.geeksforgeeks.org/virtual-function-cpp/
+> 
+> https://www.geeksforgeeks.org/virtual-base-class-in-c/#:~:text=Virtual%20base%20classes%20are%20used%20in%20virtual%20inheritance,inherited%20by%20two%20other%20classes%20B%20and%20C.
+> 
+> https://cdncontribute.geeksforgeeks.org/wp-content/uploads/VirtualFunctionInC.png
+```c++
+// Virtual Function example
+class A
+{
+public:
+    virtual void print(); // Allows print to be overriden in derived classes
+};
+
+// Virtual base Class example (diamond problem)
+class B: public A
+{
+public:
+    virtual void print() override; // Overrides print.
+};
+
+class V
+{
+    /* code */
+};
+
+class W: public virtual V
+{
+    /* code */
+};
+
+class X: public virtual V
+{
+    /* code */
+};
+
+class Z: public W, public X
+{
+    /* code */
+};
+
+// No issues, Z would inherit from V only once instead of twice.
+```
