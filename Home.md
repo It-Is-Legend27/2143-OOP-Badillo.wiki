@@ -424,10 +424,67 @@ int main()
 ```
 
 #### Overloading
-> Define
+> Function overloading is giving functions the same name, but giving them different parameters and implementing them to perform similar tasks with slight variation. Operator overloading is similar. Overloaded operators are implemented as functions, which are meant to provide "meaning" to operators when used among instances of a class. For example, the + operator is overloaded for std::string so strings can be concenated 
 > 
 ><img src="http://www.trytoprogram.com/images/cpp-function-overloading.jpg" width=550>
+>
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/function-overloading?view=msvc-170
+> 
+> http://www.trytoprogram.com/images/cpp-function-overloading.jpg
+```c++
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
 
+void print(int x)
+{
+    cout << x << '\n';
+} 
+
+void print(string s)
+{
+    cout << s << '\n';
+}
+
+void print(vector<char> &c)
+{
+    for( char i : c) // For-each loop
+    cout << i << ' ';
+
+    cout << '\n';
+}
+
+/* Counts as operator overloading, technically. A bit unnecessary, however. */
+bool operator==(const string &s, const char &c)
+{
+    if((s.length() == 1) && (s[0] == c))
+    return true;
+}
+
+/* Overloading both ways... */
+bool operator==(const char &c, const string &s)
+{
+    if((s.length() == 1) && (s[0] == c))
+    return true;
+}
+
+int main()
+{
+    int num = 4;
+    string userName = "4DoorsMoreScores";
+    vector<char> letters{'4','D','O','O','R','S'};
+    print(num);      // Output: 4
+    print(userName); // Output: "4DoorsMoreScores"
+    print(letters);  // Output: '4' 'D' 'O' 'O' 'R' 'S'
+    string s = "C";
+    char c = 'C';
+    bool isEqual = (s == c);
+    cout << isEqual; // Output: 1
+}
+```
 #### Polymorphism
 > Define
 > 
