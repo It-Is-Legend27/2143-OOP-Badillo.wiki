@@ -363,7 +363,7 @@ public:
     Student(string name): name(name){}
     void setName(string name) { this->name = name; }
     string getName() { return name; }
-}
+};
 ```
 
 #### Multiple Inheritance
@@ -432,6 +432,8 @@ int main()
 > 
 > https://docs.microsoft.com/en-us/cpp/cpp/function-overloading?view=msvc-170
 > 
+> https://docs.microsoft.com/en-us/cpp/cpp/operator-overloading?view=msvc-170
+> 
 > http://www.trytoprogram.com/images/cpp-function-overloading.jpg
 ```c++
 #include <iostream>
@@ -485,15 +487,82 @@ int main()
     cout << isEqual; // Output: 1
 }
 ```
+
 #### Polymorphism
-> Define
+> The exact definition of polymorphism is "many-shaped". In programming, polymporphism is when a construct is able to take more than one form. In C++, there is run-time polmorphism and compile-time polymorphism. Templates, function overloading, and operator overloading are all examples of compile-time polypmorphism. The type used in a templated class or function, the different sets of parameters a function can take, and the different behaviors of operators, are all defined at compile-time. Function ovveriding and virtual functions, however, are examples of run-time polymorphism. This occurs when a derived class has a different implementation of a function defined in the base class, and overrides it. VIrtual functions are resolved at run-time.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/uploads/20200703160531/Polymorphism-in-CPP.png" width=350>
+>
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/polymorphism
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/override-specifier?view=msvc-170
+> 
+> https://www.geeksforgeeks.org/polymorphism-in-c/
+> 
+> https://media.geeksforgeeks.org/wp-content/uploads/20200703160531/Polymorphism-in-CPP.png
+```c++
+class  A
+{
+protected:
+    /* code */
+public:
+    virtual void print();
+    void print(int x);             // Overloads print method
+};
+
+class B: public A
+{
+private:
+    /* code */
+public:
+    virtual void print() override; // Overrides print method
+};
+```
 
 #### Public / Private / Protected
-> Define
+> In C++, the keywords <code>public</code>, <code>private</code>, and <code>protected</code> are access specifiers. Access specifiers limit what what members can be accessed in a class externally, and also specify how a derived class will inherit from a base class. Private only allows methods and friends of the class to access the members, protected only allows methods, friends, and derived classes of a class to access the members, and public allows anything to access the members.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://cdn.educba.com/academy/wp-content/uploads/2019/11/Access-Modifiers-in-C.png.webp" width=350>
+>
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/member-access-control-cpp?view=msvc-170
+> 
+> https://cdn.educba.com/academy/wp-content/uploads/2019/11/Access-Modifiers-in-C.png.webp
+```c++
+class TikTokUser
+{
+protected:
+    vector<string> rights; // These two are accessible by
+    string user_name;      // friends, class methods, and derived classes
+private:
+    string address;        // Only accessible by friend or class methods
+public:
+    string name;           // Accessible anywhere
+
+    /* Constructors and destructor */
+
+    void setAddress(string address);
+    string getAddress();
+};
+
+class Court: public TikTokUser
+{
+public:
+    /* code */
+
+   void setUser(string user_name);
+   string getUser(); 
+};
+
+int main()
+{
+    TikTokUser kyle;
+    kyle.name = "Ryle HittenKrouse";
+}
+```
 
 #### Static
 > Define
@@ -501,6 +570,6 @@ int main()
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
 
 #### Virtual
-> Define
+> 
 > 
 ><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
