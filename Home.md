@@ -135,17 +135,66 @@ string Person::name = "Kyle";           // All instances will share name with va
 ```
 
 #### Composition
-> Composition is the idea of
+> Composition is the idea of building a complex class or structure from other simpler classes or structures. For something to qualify as being composition, the object must "know" about the component but not the other way around, the component must be declared in the class, and "the object must manage the existence of the component. In a general sense, the "has-a" relationship is modeled by composition. A controller is composed of buttons and other components, in other words a controller "has-a" button (well, it has 1 or more buttons), thus that qualifies as composition. 
 > 
-><img src="" width=250>
+><img src="https://i5.walmartimages.com/asr/5fb0a05f-4eba-45f8-bdb7-f5a09ad5fdce_1.93e794bbf9fd3b958ce48531356090b2.jpeg" width=350>
+>
+> Sources:
+> 
+> https://www.learncpp.com/cpp-tutorial/composition/
+> 
+> https://i5.walmartimages.com/asr/5fb0a05f-4eba-45f8-bdb7-f5a09ad5fdce_1.93e794bbf9fd3b958ce48531356090b2.jpeg
+```c++
+class Button
+{
+    /* code */
+};
+
+class Controller
+{
+private:
+    Button L; // Controller is composed of buttons
+    Button R;
+    Button X;
+    Button Y;
+    Button B;
+    Button A;
+    
+    /* other buttons and components */
+public:
+
+    /* methods */
+};
+```
 
 #### Constructor
-> Define
+> A constructor is a function (method) in a class that intializes it's member variables. The constructor has the same name as the class, but it does not have a return type. The three main types of constructors are: default constructor (not parameterized), parameterized constructor, and copy constructor. A default constructor has no parameters and is used to assign default values to member variables. A parameterized constructor is used to assign specific values to member variables via arguments passed in when the constructor is called. A copy constructor creates a copy of another instance of a class. In modern C++, a copy constructor automatically is generated, however, it performs a shallow copy, which could cause issues when member variables are pointer types.
 > 
-><img src="" width=250>
+><img src="https://prepinsta.com/wp-content/uploads/2021/10/custom-%E2%80%93-1@2x16-1.webp" width=250>
+>
+> Sources:
+> 
+> https://docs.microsoft.com/en-us/cpp/cpp/constructors-cpp?view=msvc-170
+> 
+> https://prepinsta.com/wp-content/uploads/2021/10/custom-%E2%80%93-1@2x16-1.webp
+```c++
+class Person
+{
+private:
+    string name{""};
+public:
+    Person(){}                         // Default constructor
+    Person(string name): name(name) {} // Parameterized constructor
+    Person(Person &other) 
+    {
+        if(this != &other)             // Copy Constructor
+        this->name = other.name; 
+    }
+};
+```
 
 #### Encapsulation
-> Encapsulation is the wrapping of the functions that operate on a set of data with the aforementioned data in a single component (such as a class or structure). Encapsulation is meant to conceal implementation and hide an objects data by limiting access to it to member's of it's class or structure. In other words, often an objects data will not be directly mutable or accessable, but it can be modified or returned via methods in it's class or structure.
+> Encapsulation is the wrapping of the functions that operate on a set of data with the aforementioned data in a single component (such as a class or structure). Encapsulation is meant to conceal implementation and hide an objects data by limiting access to it to member's of its class or structure. In other words, often an objects data will not be directly mutable or accessable, but it can be modified or returned via methods in its class or structure.
 > 
 ><img src="https://media.geeksforgeeks.org/wp-content/uploads/Encapsulation-in-C-1.jpg" width=250>
 >
@@ -246,11 +295,41 @@ int main()
 > https://www.geeksforgeeks.org/encapsulation-in-c/https://www.geeksforgeeks.org/encapsulation-in-c/
 > 
 > https://media.geeksforgeeks.org/wp-content/cdn-uploads/20191113121956/TypesofVariableInC.png
+```c++
+class Person
+{
+private:
+    int ssn;               // Instance variable
+    static string species; // Class variable
+public:
+    static string name;    // Class variable
+    
+    /* methods */
+};
+```
 
 #### Method
-> Define
+> A method (member function) is an operation or procedure that pertains to a set of data (member variables) and operates on said data. In C++, a method is a function defined within a class or structure that can access or modify member variables within the class or structure.
 > 
-><img src="https://ds055uzetaobb.cloudfront.net/image_optimizer/722c82aff075a14313be7fa7463f7fedad151a0a.png" width=250>
+><img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/Classes-and-Objects-in-C.png" width=250>
+>
+> Sources:
+> 
+> https://www.geeksforgeeks.org/methods-vs-functions-in-c-with-examples/
+> 
+> https://media.geeksforgeeks.org/wp-content/cdn-uploads/Classes-and-Objects-in-C.png
+```c++
+class Student
+{
+private:
+    string name;
+public:
+    Food();
+    Food(string name, string type): name(name), type(type) {}
+    void setName(string name) { this->name = name; }
+    string getName() {return name;}
+}
+```
 
 #### Multiple Inheritance
 > Define
