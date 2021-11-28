@@ -426,7 +426,7 @@ int main()
 #### Overloading
 > Define
 > 
-><img src="http://www.trytoprogram.com/images/cpp-function-overloading.jpg" width=250>
+><img src="http://www.trytoprogram.com/images/cpp-function-overloading.jpg" width=350>
 
 #### Polymorphism
 > Define
